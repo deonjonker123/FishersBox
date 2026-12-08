@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": "minecraft:diamond",
+    "S": "minecraft:stick",
+    "T": "fishersbox:gold_trap"
+  },
+  "pattern": [
+    "MSM",
+    "STS",
+    "MSM"
+  ],
+  "result": {
+    "id": "fishersbox:diamond_trap"
+  }
+}

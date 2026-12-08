@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#minecraft:chicken_food",
+    "minecraft:rotten_flesh"
+  ],
+  "result": {
+    "count": 4,
+    "id": "fishersbox:basic_bait"
+  }
+}

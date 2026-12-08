@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": "minecraft:gold_ingot",
+    "S": "minecraft:stick",
+    "T": "fishersbox:iron_trap"
+  },
+  "pattern": [
+    "MSM",
+    "STS",
+    "MSM"
+  ],
+  "result": {
+    "id": "fishersbox:gold_trap"
+  }
+}

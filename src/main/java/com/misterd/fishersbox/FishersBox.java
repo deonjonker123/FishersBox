@@ -1,9 +1,19 @@
 package com.misterd.fishersbox;
 
+import com.misterd.fishersbox.block.FBBlocks;
+import com.misterd.fishersbox.blockentity.FBBlockEntities;
+import com.misterd.fishersbox.config.Config;
+import com.misterd.fishersbox.gui.FBMenuTypes;
+import com.misterd.fishersbox.gui.custom.TrapScreen;
+import com.misterd.fishersbox.item.FBCreativeTab;
+import com.misterd.fishersbox.item.FBItems;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 
@@ -13,10 +23,26 @@ public class FishersBox {
 
     public FishersBox(IEventBus modEventBus, ModContainer modContainer) {
         NeoForge.EVENT_BUS.register(this);
+
+        FBBlocks.register(modEventBus);
+        FBBlockEntities.register(modEventBus);
+        FBItems.register(modEventBus);
+        FBCreativeTab.register(modEventBus);
+        FBMenuTypes.register(modEventBus);
+
+        Config.register(modContainer);
     }
 
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
 
+    }
+
+    @EventBusSubscriber(modid = MODID, value = Dist.CLIENT)
+    public static class ClientModEvents {
+        @SubscribeEvent
+        public static void registerScreens(RegisterMenuScreensEvent event) {
+            event.register(FBMenuTypes.TRAP_MENU.get(), TrapScreen::new);
+        }
     }
 }

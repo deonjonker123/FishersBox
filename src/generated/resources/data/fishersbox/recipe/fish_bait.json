@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#minecraft:fishes",
+    "#minecraft:chicken_food",
+    "fishersbox:basic_bait"
+  ],
+  "result": {
+    "count": 4,
+    "id": "fishersbox:fish_bait"
+  }
+}

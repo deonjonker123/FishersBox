@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_gold_trap": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fishersbox:gold_trap"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fishersbox:diamond_trap"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_gold_trap"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fishersbox:diamond_trap"
+    ]
+  }
+}

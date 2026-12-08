@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": "minecraft:iron_ingot",
+    "S": "minecraft:stick",
+    "T": "fishersbox:wood_trap"
+  },
+  "pattern": [
+    "MSM",
+    "STS",
+    "MSM"
+  ],
+  "result": {
+    "id": "fishersbox:iron_trap"
+  }
+}
