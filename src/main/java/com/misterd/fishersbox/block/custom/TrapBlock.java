@@ -5,15 +5,21 @@ import com.misterd.fishersbox.blockentity.custom.TrapBlockEntity;
 import com.misterd.fishersbox.data.TrapTier;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
@@ -71,6 +77,24 @@ public class TrapBlock extends BaseEntityBlock implements SimpleWaterloggedBlock
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         FluidState fluid = context.getLevel().getFluidState(context.getClickedPos());
         return this.defaultBlockState().setValue(WATERLOGGED, fluid.getType() == Fluids.WATER);
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (level.isClientSide() || !(placer instanceof Player player)) return;
+        if (state.getValue(WATERLOGGED)) return;
+        if (tier.worksInLava() && isTouchingLava(level, pos)) return;
+        String key = tier.worksInLava() ? "message.fishersbox.trap.needs_water_or_lava" : "message.fishersbox.trap.needs_water";
+        player.sendOverlayMessage(Component.translatable(key).withStyle(ChatFormatting.RED));
+    }
+
+    public static boolean isTouchingLava(BlockGetter level, BlockPos pos) {
+        for (Direction direction : Direction.values()) {
+            FluidState fluid = level.getFluidState(pos.relative(direction));
+            if (fluid.isSource() && fluid.is(FluidTags.LAVA)) return true;
+        }
+        return false;
     }
 
     @Override

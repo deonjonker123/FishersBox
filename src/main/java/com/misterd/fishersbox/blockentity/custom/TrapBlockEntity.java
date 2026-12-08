@@ -8,20 +8,22 @@ import com.misterd.fishersbox.gui.custom.TrapMenu;
 import com.misterd.fishersbox.item.custom.BaitItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.FluidTags;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -52,6 +54,28 @@ public class TrapBlockEntity extends BlockEntity implements MenuProvider {
     private final ResourceHandler<ItemResource> automationHandler;
 
     private int progress = 0;
+
+    private final ContainerData data = new ContainerData() {
+        @Override
+        public int get(int index) {
+            return switch (index) {
+                case 0 -> progress;
+                case 1 -> tier.getCatchTicks();
+                default -> 0;
+            };
+        }
+
+        @Override
+        public void set(int index, int value) {
+            if (index == 0) progress = value;
+        }
+
+        @Override
+        public int getCount() {
+            return 2;
+        }
+    };
+
     private int fluidCheckTimer = 0;
     private Environment environment = Environment.NONE;
 
@@ -176,16 +200,8 @@ public class TrapBlockEntity extends BlockEntity implements MenuProvider {
 
     private Environment scanEnvironment() {
         if (getBlockState().getValue(TrapBlock.WATERLOGGED)) return Environment.WATER;
-        if (tier.worksInLava() && isTouchingLava()) return Environment.LAVA;
+        if (tier.worksInLava() && TrapBlock.isTouchingLava(level, getBlockPos())) return Environment.LAVA;
         return Environment.NONE;
-    }
-
-    private boolean isTouchingLava() {
-        for (Direction direction : Direction.values()) {
-            FluidState fluid = level.getFluidState(getBlockPos().relative(direction));
-            if (fluid.isSource() && fluid.is(FluidTags.LAVA)) return true;
-        }
-        return false;
     }
 
     private int findBaitSlot() {
@@ -215,6 +231,20 @@ public class TrapBlockEntity extends BlockEntity implements MenuProvider {
                 BlockPos pos = getBlockPos();
                 Containers.dropItemStack(serverLevel, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, stack.copyWithCount(stack.getCount() - inserted));
             }
+        }
+        playCatchEffects(serverLevel);
+    }
+
+    private void playCatchEffects(ServerLevel serverLevel) {
+        BlockPos pos = getBlockPos();
+        double x = pos.getX() + 0.5;
+        double y = pos.getY() + 0.5;
+        double z = pos.getZ() + 0.5;
+        float pitch = 0.9F + serverLevel.getRandom().nextFloat() * 0.2F;
+        if (environment == Environment.LAVA) {
+            serverLevel.sendParticles(ParticleTypes.LAVA, x, y + 0.5, z, 4, 0.25, 0.1, 0.25, 0.0);
+        } else {
+            serverLevel.sendParticles(ParticleTypes.BUBBLE, x, y, z, 12, 0.3, 0.3, 0.3, 0.05);
         }
     }
 
@@ -261,7 +291,7 @@ public class TrapBlockEntity extends BlockEntity implements MenuProvider {
     @Nullable
     @Override
     public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
-        return new TrapMenu(id, inventory, this);
+        return new TrapMenu(id, inventory, this, data);
     }
 
     @Override

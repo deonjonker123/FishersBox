@@ -26,8 +26,8 @@ public class FBTrapLootProvider implements LootTableSubProvider {
     public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
         output.accept(BaitType.BASIC.getLootTable(), table(
                 nested(BuiltInLootTables.FISHING_JUNK, 10, -2),
-                nested(BuiltInLootTables.FISHING_TREASURE, 5, 2),
-                nested(BuiltInLootTables.FISHING_FISH, 85, -1)));
+                nested(BuiltInLootTables.FISHING_TREASURE, 10, 3),
+                nested(BuiltInLootTables.FISHING_FISH, 80, -1)));
 
         output.accept(BaitType.FISH.getLootTable(), table(
                 nested(BuiltInLootTables.FISHING_FISH, 1, 0)));
@@ -36,8 +36,7 @@ public class FBTrapLootProvider implements LootTableSubProvider {
                 nested(BuiltInLootTables.FISHING_JUNK, 1, 0)));
 
         output.accept(BaitType.TREASURE.getLootTable(), table(
-                nested(BuiltInLootTables.FISHING_TREASURE, 25, 2),
-                nested(BuiltInLootTables.FISHING_FISH, 75, -1)));
+                nested(BuiltInLootTables.FISHING_TREASURE, 75, 3)));
 
         output.accept(BaitType.MAGMA.getLootTable(), table(
                 item(Items.NETHERRACK, 180),

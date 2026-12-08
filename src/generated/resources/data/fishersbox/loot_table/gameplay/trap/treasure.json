@@ -6,14 +6,8 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "quality": 2,
+          "quality": 3,
           "value": "minecraft:gameplay/fishing/treasure",
-          "weight": 25
-        },
-        {
-          "type": "minecraft:loot_table",
-          "quality": -1,
-          "value": "minecraft:gameplay/fishing/fish",
           "weight": 75
         }
       ],

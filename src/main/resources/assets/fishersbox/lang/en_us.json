@@ -6,7 +6,6 @@
   "block.fishersbox.diamond_trap": "Diamond Trap",
   "block.fishersbox.netherite_trap": "Netherite Trap",
   "tooltip.fishersbox.trap.catch_time": "Catch time: %ss",
-  "tooltip.fishersbox.trap.bait_slots": "Bait slots: %s",
   "tooltip.fishersbox.trap.storage_slots": "Storage slots: %s",
   "tooltip.fishersbox.trap.bait_save": "%s%% chance to not use bait",
   "tooltip.fishersbox.trap.lava": "Works in lava with Magma Bait",
@@ -26,5 +25,7 @@
   "tier.fishersbox.iron": "Iron",
   "tier.fishersbox.gold": "Gold",
   "tier.fishersbox.diamond": "Diamond",
-  "tier.fishersbox.netherite": "Netherite"
+  "tier.fishersbox.netherite": "Netherite",
+  "message.fishersbox.trap.needs_water": "Traps only work when placed in water",
+  "message.fishersbox.trap.needs_water_or_lava": "This trap only works in water or next to lava"
 }

@@ -11,6 +11,10 @@ import net.minecraft.world.entity.player.Inventory;
 
 public class TrapScreen extends AbstractContainerScreen<TrapMenu> {
     private static final int GUI_W = 176;
+    private static final int BAR_X = 8;
+    private static final int BAR_Y = 19;
+    private static final int BAR_W = 79;
+    private static final int BAR_H = 4;
 
     private final Identifier texture;
 
@@ -26,6 +30,12 @@ public class TrapScreen extends AbstractContainerScreen<TrapMenu> {
         graphics.blit(RenderPipelines.GUI_TEXTURED, texture,
                 this.leftPos, this.topPos, 0.0F, 0.0F,
                 this.imageWidth, this.imageHeight, 256, 256);
+        int filled = this.menu.getScaledProgress(BAR_W);
+        if (filled > 0) {
+            graphics.blit(RenderPipelines.GUI_TEXTURED, texture,
+                    this.leftPos + BAR_X, this.topPos + BAR_Y, 0.0F, this.imageHeight,
+                    filled, BAR_H, 256, 256);
+        }
         super.extractContents(graphics, mouseX, mouseY, partialTick);
     }
 }

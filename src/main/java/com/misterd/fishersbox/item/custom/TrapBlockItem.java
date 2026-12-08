@@ -20,7 +20,6 @@ public class TrapBlockItem extends BlockItem {
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> adder, TooltipFlag flag) {
         TrapTier tier = ((TrapBlock) getBlock()).getTier();
         adder.accept(Component.translatable("tooltip.fishersbox.trap.catch_time", tier.getCatchTicks() / 20).withStyle(ChatFormatting.GRAY));
-        adder.accept(Component.translatable("tooltip.fishersbox.trap.bait_slots", tier.getBaitSlots()).withStyle(ChatFormatting.GRAY));
         adder.accept(Component.translatable("tooltip.fishersbox.trap.storage_slots", tier.getStorageSlots()).withStyle(ChatFormatting.GRAY));
         if (tier.getBaitSaveChance() > 0) {
             adder.accept(Component.translatable("tooltip.fishersbox.trap.bait_save", Math.round(tier.getBaitSaveChance() * 100)).withStyle(ChatFormatting.GREEN));

@@ -7,9 +7,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerLevelAccess;
-import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -27,19 +25,28 @@ public class TrapMenu extends AbstractContainerMenu {
     public final TrapBlockEntity blockEntity;
     private final Level level;
     private final TrapTier tier;
+    private final ContainerData data;
 
     public TrapMenu(int containerId, Inventory inventory, FriendlyByteBuf extraData) {
-        this(containerId, inventory, inventory.player.level().getBlockEntity(extraData.readBlockPos()));
+        this(containerId, inventory, inventory.player.level().getBlockEntity(extraData.readBlockPos()), new SimpleContainerData(2));
     }
 
-    public TrapMenu(int containerId, Inventory inventory, BlockEntity blockEntity) {
+    public TrapMenu(int containerId, Inventory inventory, BlockEntity blockEntity, ContainerData data) {
         super(FBMenuTypes.TRAP_MENU.get(), containerId);
         this.blockEntity = (TrapBlockEntity) blockEntity;
         this.level = inventory.player.level();
         this.tier = this.blockEntity.getTier();
+        this.data = data;
 
         addPlayerInventory(inventory);
         addTrapSlots();
+        addDataSlots(data);
+    }
+
+    public int getScaledProgress(int width) {
+        int progress = data.get(0);
+        int max = data.get(1);
+        return max > 0 ? Math.min(width, progress * width / max) : 0;
     }
 
     public TrapTier getTier() {

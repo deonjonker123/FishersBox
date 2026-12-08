@@ -5,10 +5,10 @@ import com.mojang.serialization.Codec;
 import net.minecraft.util.StringRepresentable;
 
 public enum TrapTier implements StringRepresentable {
-    WOOD("wood", 400, 1, 18, 0.0F, false),
-    IRON("iron", 200, 2, 27, 0.0F, false),
-    GOLD("gold", 100, 2, 36, 0.05F, false),
-    DIAMOND("diamond", 60, 3, 45, 0.05F, false),
+    WOOD("wood", 400, 4, 18, 0.0F, false),
+    IRON("iron", 200, 4, 27, 0.0F, false),
+    GOLD("gold", 100, 4, 36, 0.05F, false),
+    DIAMOND("diamond", 60, 4, 45, 0.05F, false),
     NETHERITE("netherite", 20, 4, 54, 0.05F, true);
 
     public static final Codec<TrapTier> CODEC = StringRepresentable.fromEnum(TrapTier::values);

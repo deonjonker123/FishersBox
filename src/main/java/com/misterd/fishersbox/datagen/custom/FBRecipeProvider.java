@@ -6,9 +6,11 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -47,7 +49,15 @@ public class FBRecipeProvider extends RecipeProvider {
         trapUpgrade(FBItems.WOOD_TRAP.get(), Items.IRON_INGOT, FBItems.IRON_TRAP.get());
         trapUpgrade(FBItems.IRON_TRAP.get(), Items.GOLD_INGOT, FBItems.GOLD_TRAP.get());
         trapUpgrade(FBItems.GOLD_TRAP.get(), Items.DIAMOND, FBItems.DIAMOND_TRAP.get());
-        netheriteSmithing(FBItems.DIAMOND_TRAP.get(), RecipeCategory.MISC, FBItems.NETHERITE_TRAP.get());
+
+        SmithingTransformRecipeBuilder.smithing(
+                        Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE),
+                        Ingredient.of(FBItems.DIAMOND_TRAP.get()),
+                        tag(ItemTags.NETHERITE_TOOL_MATERIALS),
+                        RecipeCategory.MISC,
+                        FBItems.NETHERITE_TRAP.get())
+                .unlocks("has_netherite_ingot", has(ItemTags.NETHERITE_TOOL_MATERIALS))
+                .save(output, "fishersbox:netherite_trap_smithing");
 
         shapeless(RecipeCategory.MISC, FBItems.BASIC_BAIT.get(), 4)
                 .requires(ItemTags.CHICKEN_FOOD)
