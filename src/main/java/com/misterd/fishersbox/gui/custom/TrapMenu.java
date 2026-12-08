@@ -28,7 +28,7 @@ public class TrapMenu extends AbstractContainerMenu {
     private final ContainerData data;
 
     public TrapMenu(int containerId, Inventory inventory, FriendlyByteBuf extraData) {
-        this(containerId, inventory, inventory.player.level().getBlockEntity(extraData.readBlockPos()), new SimpleContainerData(2));
+        this(containerId, inventory, inventory.player.level().getBlockEntity(extraData.readBlockPos()), new SimpleContainerData(3));
     }
 
     public TrapMenu(int containerId, Inventory inventory, BlockEntity blockEntity, ContainerData data) {
@@ -47,6 +47,21 @@ public class TrapMenu extends AbstractContainerMenu {
         int progress = data.get(0);
         int max = data.get(1);
         return max > 0 ? Math.min(width, progress * width / max) : 0;
+    }
+
+    public int getProgressPercent() {
+        int max = data.get(1);
+        return max > 0 ? Math.min(100, data.get(0) * 100 / max) : 0;
+    }
+
+    public int getSecondsRemaining() {
+        return Math.max(0, data.get(1) - data.get(0) + 19) / 20;
+    }
+
+    public TrapBlockEntity.Status getStatus() {
+        TrapBlockEntity.Status[] values = TrapBlockEntity.Status.values();
+        int index = data.get(2);
+        return index >= 0 && index < values.length ? values[index] : TrapBlockEntity.Status.NO_LIQUID;
     }
 
     public TrapTier getTier() {

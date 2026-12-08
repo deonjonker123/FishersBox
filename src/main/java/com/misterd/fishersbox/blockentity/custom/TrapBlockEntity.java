@@ -2,6 +2,7 @@ package com.misterd.fishersbox.blockentity.custom;
 
 import com.misterd.fishersbox.block.custom.TrapBlock;
 import com.misterd.fishersbox.blockentity.FBBlockEntities;
+import com.misterd.fishersbox.config.Config;
 import com.misterd.fishersbox.data.BaitType;
 import com.misterd.fishersbox.data.TrapTier;
 import com.misterd.fishersbox.gui.custom.TrapMenu;
@@ -11,8 +12,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleContainer;
@@ -47,6 +46,13 @@ public class TrapBlockEntity extends BlockEntity implements MenuProvider {
         LAVA
     }
 
+    public enum Status {
+        RUNNING,
+        NO_LIQUID,
+        NO_BAIT,
+        STORAGE_FULL
+    }
+
     private final TrapTier tier;
     private final int baitSlots;
     private final int totalSlots;
@@ -54,6 +60,7 @@ public class TrapBlockEntity extends BlockEntity implements MenuProvider {
     private final ResourceHandler<ItemResource> automationHandler;
 
     private int progress = 0;
+    private Status status = Status.NO_LIQUID;
 
     private final ContainerData data = new ContainerData() {
         @Override
@@ -61,6 +68,7 @@ public class TrapBlockEntity extends BlockEntity implements MenuProvider {
             return switch (index) {
                 case 0 -> progress;
                 case 1 -> tier.getCatchTicks();
+                case 2 -> status.ordinal();
                 default -> 0;
             };
         }
@@ -72,7 +80,7 @@ public class TrapBlockEntity extends BlockEntity implements MenuProvider {
 
         @Override
         public int getCount() {
-            return 2;
+            return 3;
         }
     };
 
@@ -182,10 +190,21 @@ public class TrapBlockEntity extends BlockEntity implements MenuProvider {
             fluidCheckTimer = FLUID_CHECK_INTERVAL;
             environment = scanEnvironment();
         }
-        if (environment == Environment.NONE) return;
+        if (environment == Environment.NONE) {
+            status = Status.NO_LIQUID;
+            return;
+        }
 
         int baitSlot = findBaitSlot();
-        if (baitSlot < 0 || !hasEmptyStorageSlot()) return;
+        if (baitSlot < 0) {
+            status = Status.NO_BAIT;
+            return;
+        }
+        if (!hasEmptyStorageSlot()) {
+            status = Status.STORAGE_FULL;
+            return;
+        }
+        status = Status.RUNNING;
 
         if (++progress < tier.getCatchTicks()) return;
         progress = 0;
@@ -248,11 +267,11 @@ public class TrapBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     private void playCatchEffects(ServerLevel serverLevel) {
+        if (!Config.showCatchParticles()) return;
         BlockPos pos = getBlockPos();
         double x = pos.getX() + 0.5;
         double y = pos.getY() + 0.5;
         double z = pos.getZ() + 0.5;
-        float pitch = 0.9F + serverLevel.getRandom().nextFloat() * 0.2F;
         if (environment == Environment.LAVA) {
             serverLevel.sendParticles(ParticleTypes.LAVA, x, y + 0.5, z, 4, 0.25, 0.1, 0.25, 0.0);
         } else {

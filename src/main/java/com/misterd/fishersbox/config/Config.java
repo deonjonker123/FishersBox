@@ -13,9 +13,11 @@ public class Config {
     private static final ModConfigSpec COMMON_CONFIG;
 
     private static final Map<TrapTier, ModConfigSpec.IntValue> CATCH_TICKS = new EnumMap<>(TrapTier.class);
+    private static ModConfigSpec.BooleanValue CATCH_PARTICLES;
 
     static {
         buildTrapConfig();
+        buildEffectsConfig();
         COMMON_CONFIG = COMMON_BUILDER.build();
     }
 
@@ -37,6 +39,21 @@ public class Config {
         }
 
         COMMON_BUILDER.pop();
+    }
+
+    private static void buildEffectsConfig() {
+        COMMON_BUILDER.comment("Effects - Visual feedback when a trap catches something")
+                .push("effects");
+
+        CATCH_PARTICLES = COMMON_BUILDER
+                .comment("Show bubble (water) or lava particles when a trap catches something", "Default: true")
+                .define("catch_particles", true);
+
+        COMMON_BUILDER.pop();
+    }
+
+    public static boolean showCatchParticles() {
+        return CATCH_PARTICLES.get();
     }
 
     public static int getCatchTicks(TrapTier tier) {

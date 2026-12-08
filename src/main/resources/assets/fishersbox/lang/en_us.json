@@ -30,6 +30,12 @@
   "tooltip.fishersbox.trap.lava": "Works in lava with Magma Bait",
   "tooltip.fishersbox.bait.min_tier": "Requires a %s Trap or better",
   "tooltip.fishersbox.bait.lava_only": "Netherite Trap in lava only",
+  "tooltip.fishersbox.trap.status.running": "Catching: %s%%",
+  "tooltip.fishersbox.trap.status.remaining": "%ss remaining",
+  "tooltip.fishersbox.trap.status.no_liquid": "Needs to be waterlogged",
+  "tooltip.fishersbox.trap.status.no_liquid_or_lava": "Needs to be waterlogged or touching lava",
+  "tooltip.fishersbox.trap.status.no_bait": "No usable bait",
+  "tooltip.fishersbox.trap.status.storage_full": "Storage full",
 
   "message.fishersbox.trap.needs_water": "Traps only work when placed in water",
   "message.fishersbox.trap.needs_water_or_lava": "This trap only works in water or next to lava",
