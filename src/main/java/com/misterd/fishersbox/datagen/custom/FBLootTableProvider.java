@@ -17,7 +17,8 @@ public class FBLootTableProvider extends LootTableProvider {
     public FBLootTableProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, Set.of(), List.of(
                 new SubProviderEntry(FBBlockLootProvider::new, LootContextParamSets.BLOCK),
-                new SubProviderEntry(FBTrapLootProvider::new, LootContextParamSets.FISHING)
+                new SubProviderEntry(FBTrapLootProvider::new, LootContextParamSets.FISHING),
+                new SubProviderEntry(FBTrophyLootProvider::new, LootContextParamSets.CHEST)
         ), registries);
     }
 

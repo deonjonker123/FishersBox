@@ -1,6 +1,7 @@
 package com.misterd.fishersbox.data;
 
 import com.misterd.fishersbox.FishersBox;
+import com.mojang.serialization.Codec;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -13,6 +14,8 @@ public enum BaitType implements StringRepresentable {
     JUNK("junk", TrapTier.WOOD, false),
     TREASURE("treasure", TrapTier.GOLD, false),
     MAGMA("magma", TrapTier.NETHERITE, true);
+
+    public static final Codec<BaitType> CODEC = StringRepresentable.fromEnum(BaitType::values);
 
     private final String name;
     private final TrapTier minTier;

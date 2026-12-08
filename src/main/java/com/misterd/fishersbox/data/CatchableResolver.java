@@ -34,14 +34,27 @@ public final class CatchableResolver {
         RegistryOps<JsonElement> ops = server.registryAccess().createSerializationContext(JsonOps.INSTANCE);
         Map<BaitType, List<CatchEntry>> result = new EnumMap<>(BaitType.class);
         for (BaitType bait : BaitType.values()) {
-            Map<Item, Float> chances = new LinkedHashMap<>();
-            new Walker(server, ops, chances).table(bait.getLootTable(), 1.0F);
-            List<CatchEntry> entries = new ArrayList<>();
-            chances.forEach((item, chance) -> entries.add(new CatchEntry(new ItemStack(item), chance)));
-            entries.sort(Comparator.comparingDouble(CatchEntry::chance).reversed());
-            result.put(bait, entries);
+            result.put(bait, resolveTable(server, ops, bait.getLootTable()));
         }
         return result;
+    }
+
+    public static Map<TrophyType, List<CatchEntry>> resolveTrophies(MinecraftServer server) {
+        RegistryOps<JsonElement> ops = server.registryAccess().createSerializationContext(JsonOps.INSTANCE);
+        Map<TrophyType, List<CatchEntry>> result = new EnumMap<>(TrophyType.class);
+        for (TrophyType trophy : TrophyType.values()) {
+            result.put(trophy, resolveTable(server, ops, trophy.getLootTable()));
+        }
+        return result;
+    }
+
+    private static List<CatchEntry> resolveTable(MinecraftServer server, RegistryOps<JsonElement> ops, ResourceKey<LootTable> key) {
+        Map<Item, Float> chances = new LinkedHashMap<>();
+        new Walker(server, ops, chances).table(key, 1.0F);
+        List<CatchEntry> entries = new ArrayList<>();
+        chances.forEach((item, chance) -> entries.add(new CatchEntry(new ItemStack(item), chance)));
+        entries.sort(Comparator.comparingDouble(CatchEntry::chance).reversed());
+        return entries;
     }
 
     private record Walker(MinecraftServer server, RegistryOps<JsonElement> ops, Map<Item, Float> out, Set<ResourceKey<LootTable>> visited) {

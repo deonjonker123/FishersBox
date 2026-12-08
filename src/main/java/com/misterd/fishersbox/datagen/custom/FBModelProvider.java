@@ -38,6 +38,10 @@ public class FBModelProvider extends ModelProvider {
         itemModels.generateFlatItem(FBItems.JUNK_BAIT.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(FBItems.TREASURE_BAIT.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(FBItems.MAGMA_BAIT.get(), ModelTemplates.FLAT_ITEM);
+
+        itemModels.generateFlatItem(FBItems.TACKLE_BOX.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(FBItems.MESSAGE_IN_A_BOTTLE.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(FBItems.OBSIDIAN_GEODE.get(), ModelTemplates.FLAT_ITEM);
     }
 
     private void trap(BlockModelGenerators blockModels, Block block) {

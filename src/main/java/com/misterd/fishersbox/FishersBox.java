@@ -2,8 +2,10 @@ package com.misterd.fishersbox;
 
 import com.misterd.fishersbox.block.FBBlocks;
 import com.misterd.fishersbox.blockentity.FBBlockEntities;
+import com.misterd.fishersbox.component.FBDataComponents;
 import com.misterd.fishersbox.config.Config;
 import com.misterd.fishersbox.gui.FBMenuTypes;
+import com.misterd.fishersbox.gui.custom.TackleBoxScreen;
 import com.misterd.fishersbox.gui.custom.TrapScreen;
 import com.misterd.fishersbox.item.FBCreativeTab;
 import com.misterd.fishersbox.item.FBItems;
@@ -25,6 +27,7 @@ public class FishersBox {
     public FishersBox(IEventBus modEventBus, ModContainer modContainer) {
         NeoForge.EVENT_BUS.register(this);
 
+        FBDataComponents.register(modEventBus);
         FBBlocks.register(modEventBus);
         FBBlockEntities.register(modEventBus);
         FBItems.register(modEventBus);
@@ -45,6 +48,7 @@ public class FishersBox {
         @SubscribeEvent
         public static void registerScreens(RegisterMenuScreensEvent event) {
             event.register(FBMenuTypes.TRAP_MENU.get(), TrapScreen::new);
+            event.register(FBMenuTypes.TACKLE_BOX_MENU.get(), TackleBoxScreen::new);
         }
     }
 }

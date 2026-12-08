@@ -2,6 +2,7 @@ package com.misterd.fishersbox.network;
 
 import com.misterd.fishersbox.FishersBox;
 import com.misterd.fishersbox.data.CatchableResolver;
+import net.minecraft.server.MinecraftServer;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
@@ -26,7 +27,8 @@ public class FBNetwork {
     }
 
     private static void onDatapackSync(OnDatapackSyncEvent event) {
-        CatchablesPayload payload = new CatchablesPayload(CatchableResolver.resolve(event.getPlayerList().getServer()));
+        MinecraftServer server = event.getPlayerList().getServer();
+        CatchablesPayload payload = new CatchablesPayload(CatchableResolver.resolve(server), CatchableResolver.resolveTrophies(server));
         event.getRelevantPlayers().forEach(player -> PacketDistributor.sendToPlayer(player, payload));
     }
 }

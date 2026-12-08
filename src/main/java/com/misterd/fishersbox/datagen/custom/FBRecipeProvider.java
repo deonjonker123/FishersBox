@@ -46,6 +46,17 @@ public class FBRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_string", has(Items.STRING))
                 .save(output);
 
+        shaped(RecipeCategory.TOOLS, FBItems.TACKLE_BOX.get())
+                .pattern("SIS")
+                .pattern("LCL")
+                .pattern("LLL")
+                .define('S', Items.STRING)
+                .define('I', Items.IRON_INGOT)
+                .define('L', Items.LEATHER)
+                .define('C', Items.CHEST)
+                .unlockedBy("has_basic_bait", has(FBItems.BASIC_BAIT.get()))
+                .save(output);
+
         trapUpgrade(FBItems.WOOD_TRAP.get(), Items.IRON_INGOT, FBItems.IRON_TRAP.get());
         trapUpgrade(FBItems.IRON_TRAP.get(), Items.GOLD_INGOT, FBItems.GOLD_TRAP.get());
         trapUpgrade(FBItems.GOLD_TRAP.get(), Items.DIAMOND, FBItems.DIAMOND_TRAP.get());

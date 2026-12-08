@@ -5,6 +5,7 @@ import java.util.Map;
 
 public final class CatchableCache {
     private static Map<BaitType, List<CatchEntry>> catches = Map.of();
+    private static Map<TrophyType, List<CatchEntry>> trophies = Map.of();
     private static int version = 0;
     private static Runnable listener = () -> {
     };
@@ -16,12 +17,17 @@ public final class CatchableCache {
         return catches.getOrDefault(bait, List.of());
     }
 
+    public static List<CatchEntry> getTrophy(TrophyType trophy) {
+        return trophies.getOrDefault(trophy, List.of());
+    }
+
     public static int getVersion() {
         return version;
     }
 
-    public static void set(Map<BaitType, List<CatchEntry>> newCatches) {
+    public static void set(Map<BaitType, List<CatchEntry>> newCatches, Map<TrophyType, List<CatchEntry>> newTrophies) {
         catches = Map.copyOf(newCatches);
+        trophies = Map.copyOf(newTrophies);
         version++;
         listener.run();
     }

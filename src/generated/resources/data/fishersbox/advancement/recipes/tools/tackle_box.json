@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_basic_bait": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fishersbox:basic_bait"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fishersbox:tackle_box"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_basic_bait"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fishersbox:tackle_box"
+    ]
+  }
+}

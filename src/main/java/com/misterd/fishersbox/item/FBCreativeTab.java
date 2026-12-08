@@ -29,6 +29,10 @@ public class FBCreativeTab {
                         output.accept(FBItems.JUNK_BAIT);
                         output.accept(FBItems.TREASURE_BAIT);
                         output.accept(FBItems.MAGMA_BAIT);
+
+                        output.accept(FBItems.TACKLE_BOX);
+                        output.accept(FBItems.MESSAGE_IN_A_BOTTLE);
+                        output.accept(FBItems.OBSIDIAN_GEODE);
                     }).build());
 
     public static void register(IEventBus eventBus) {

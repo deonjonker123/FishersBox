@@ -6,6 +6,7 @@ import com.misterd.fishersbox.config.Config;
 import com.misterd.fishersbox.data.BaitType;
 import com.misterd.fishersbox.data.TrapTier;
 import com.misterd.fishersbox.gui.custom.TrapMenu;
+import com.misterd.fishersbox.item.FBItems;
 import com.misterd.fishersbox.item.custom.BaitItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -211,6 +212,7 @@ public class TrapBlockEntity extends BlockEntity implements MenuProvider {
 
         BaitType bait = ((BaitItem) getStack(baitSlot).getItem()).getBaitType();
         catchLoot(serverLevel, bait);
+        rollTrophy(serverLevel, bait);
         if (serverLevel.getRandom().nextFloat() >= tier.getBaitSaveChance()) {
             consumeBait(baitSlot);
         }
@@ -257,13 +259,26 @@ public class TrapBlockEntity extends BlockEntity implements MenuProvider {
                 .withParameter(LootContextParams.TOOL, new ItemStack(Items.FISHING_ROD))
                 .create(LootContextParamSets.FISHING);
         for (ItemStack stack : table.getRandomItems(params)) {
-            int inserted = insertIntoStorage(stack);
-            if (inserted < stack.getCount()) {
-                BlockPos pos = getBlockPos();
-                Containers.dropItemStack(serverLevel, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, stack.copyWithCount(stack.getCount() - inserted));
-            }
+            storeOrDrop(serverLevel, stack);
         }
         playCatchEffects(serverLevel);
+    }
+
+    private void rollTrophy(ServerLevel serverLevel, BaitType bait) {
+        float chance = tier.getTrophyChance();
+        if (environment == Environment.WATER && bait == BaitType.TREASURE) chance *= 2.0F;
+        if (serverLevel.getRandom().nextFloat() >= chance) return;
+        storeOrDrop(serverLevel, new ItemStack(environment == Environment.LAVA
+                ? FBItems.OBSIDIAN_GEODE.get()
+                : FBItems.MESSAGE_IN_A_BOTTLE.get()));
+    }
+
+    private void storeOrDrop(ServerLevel serverLevel, ItemStack stack) {
+        int inserted = insertIntoStorage(stack);
+        if (inserted < stack.getCount()) {
+            BlockPos pos = getBlockPos();
+            Containers.dropItemStack(serverLevel, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, stack.copyWithCount(stack.getCount() - inserted));
+        }
     }
 
     private void playCatchEffects(ServerLevel serverLevel) {
@@ -302,6 +317,15 @@ public class TrapBlockEntity extends BlockEntity implements MenuProvider {
     private int insertInto(int slot, ItemResource resource, int amount) {
         try (Transaction tx = Transaction.openRoot()) {
             int inserted = inventory.insert(slot, resource, amount, tx);
+            tx.commit();
+            return inserted;
+        }
+    }
+
+    public int insertBait(int slot, ItemStack stack) {
+        if (slot < 0 || slot >= baitSlots || stack.isEmpty()) return 0;
+        try (Transaction tx = Transaction.openRoot()) {
+            int inserted = inventory.insert(slot, ItemResource.of(stack), stack.getCount(), tx);
             tx.commit();
             return inserted;
         }

@@ -22,6 +22,7 @@ public class FBJeiPlugin implements IModPlugin {
     @Nullable
     private IJeiRuntime runtime;
     private List<TrapCatchRecipe> shown = List.of();
+    private List<TrophyRecipe> shownTrophies = List.of();
     private int shownVersion = -1;
 
     @Override
@@ -31,14 +32,18 @@ public class FBJeiPlugin implements IModPlugin {
 
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
-        registration.addRecipeCategories(new TrapCatchCategory(registration.getJeiHelpers().getGuiHelper()));
+        registration.addRecipeCategories(
+                new TrapCatchCategory(registration.getJeiHelpers().getGuiHelper()),
+                new TrophyCategory(registration.getJeiHelpers().getGuiHelper()));
     }
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
         shown = TrapCatchRecipe.fromCache();
+        shownTrophies = TrophyRecipe.fromCache();
         shownVersion = CatchableCache.getVersion();
         registration.addRecipes(TrapCatchCategory.TYPE, shown);
+        registration.addRecipes(TrophyCategory.TYPE, shownTrophies);
     }
 
     @Override
@@ -68,8 +73,11 @@ public class FBJeiPlugin implements IModPlugin {
         if (runtime == null || shownVersion == CatchableCache.getVersion()) return;
         IRecipeManager recipeManager = runtime.getRecipeManager();
         if (!shown.isEmpty()) recipeManager.hideRecipes(TrapCatchCategory.TYPE, shown);
+        if (!shownTrophies.isEmpty()) recipeManager.hideRecipes(TrophyCategory.TYPE, shownTrophies);
         shown = TrapCatchRecipe.fromCache();
+        shownTrophies = TrophyRecipe.fromCache();
         shownVersion = CatchableCache.getVersion();
         if (!shown.isEmpty()) recipeManager.addRecipes(TrapCatchCategory.TYPE, shown);
+        if (!shownTrophies.isEmpty()) recipeManager.addRecipes(TrophyCategory.TYPE, shownTrophies);
     }
 }
