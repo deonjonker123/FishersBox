@@ -7,6 +7,7 @@ import com.misterd.fishersbox.gui.FBMenuTypes;
 import com.misterd.fishersbox.gui.custom.TrapScreen;
 import com.misterd.fishersbox.item.FBCreativeTab;
 import com.misterd.fishersbox.item.FBItems;
+import com.misterd.fishersbox.network.FBNetwork;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -29,6 +30,7 @@ public class FishersBox {
         FBItems.register(modEventBus);
         FBCreativeTab.register(modEventBus);
         FBMenuTypes.register(modEventBus);
+        FBNetwork.register(modEventBus);
 
         Config.register(modContainer);
     }

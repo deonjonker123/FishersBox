@@ -33,7 +33,7 @@ public class Config {
                             "Ticks between catches for the " + tier.getSerializedName() + " trap (20 ticks = 1 second)",
                             "Default: " + tier.getDefaultCatchTicks() + " (" + tier.getDefaultCatchTicks() / 20 + " seconds)"
                     )
-                    .defineInRange(tier.getSerializedName() + "_catch_ticks", tier.getDefaultCatchTicks(), 20, 72000));
+                    .defineInRange(tier.getSerializedName() + "_catch_ticks", tier.getDefaultCatchTicks(), 20, 6000));
         }
 
         COMMON_BUILDER.pop();

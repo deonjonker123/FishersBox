@@ -212,6 +212,18 @@ public class TrapBlockEntity extends BlockEntity implements MenuProvider {
         return -1;
     }
 
+    public ItemStack getActiveBait() {
+        int slot = findBaitSlot();
+        if (slot < 0) return ItemStack.EMPTY;
+        ItemStack active = getStack(slot);
+        int count = 0;
+        for (int i = 0; i < baitSlots; i++) {
+            ItemStack stack = getStack(i);
+            if (ItemStack.isSameItemSameComponents(stack, active)) count += stack.getCount();
+        }
+        return active.copyWithCount(count);
+    }
+
     private boolean hasEmptyStorageSlot() {
         for (int i = baitSlots; i < totalSlots; i++) {
             if (inventory.getResource(i).isEmpty()) return true;

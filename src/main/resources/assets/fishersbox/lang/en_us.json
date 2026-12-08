@@ -1,14 +1,12 @@
 {
   "creativetab.fishersbox": "Fisher's Box",
+
   "block.fishersbox.wood_trap": "Wood Trap",
   "block.fishersbox.iron_trap": "Iron Trap",
   "block.fishersbox.gold_trap": "Gold Trap",
   "block.fishersbox.diamond_trap": "Diamond Trap",
   "block.fishersbox.netherite_trap": "Netherite Trap",
-  "tooltip.fishersbox.trap.catch_time": "Catch time: %ss",
-  "tooltip.fishersbox.trap.storage_slots": "Storage slots: %s",
-  "tooltip.fishersbox.trap.bait_save": "%s%% chance to not use bait",
-  "tooltip.fishersbox.trap.lava": "Works in lava with Magma Bait",
+
   "item.fishersbox.basic_bait": "Basic Bait",
   "item.fishersbox.basic_bait.subtitle": "Catches fish, junk and treasure",
   "item.fishersbox.fish_bait": "Fish Bait",
@@ -19,13 +17,27 @@
   "item.fishersbox.treasure_bait.subtitle": "Catches treasure and fish",
   "item.fishersbox.magma_bait": "Magma Bait",
   "item.fishersbox.magma_bait.subtitle": "Catches Nether loot from lava",
-  "tooltip.fishersbox.bait.min_tier": "Requires a %s Trap or better",
-  "tooltip.fishersbox.bait.lava_only": "Netherite Trap in lava only",
+
   "tier.fishersbox.wood": "Wood",
   "tier.fishersbox.iron": "Iron",
   "tier.fishersbox.gold": "Gold",
   "tier.fishersbox.diamond": "Diamond",
   "tier.fishersbox.netherite": "Netherite",
+
+  "tooltip.fishersbox.trap.catch_time": "Catch time: %ss",
+  "tooltip.fishersbox.trap.storage_slots": "Storage slots: %s",
+  "tooltip.fishersbox.trap.bait_save": "%s%% chance to not use bait",
+  "tooltip.fishersbox.trap.lava": "Works in lava with Magma Bait",
+  "tooltip.fishersbox.bait.min_tier": "Requires a %s Trap or better",
+  "tooltip.fishersbox.bait.lava_only": "Netherite Trap in lava only",
+
   "message.fishersbox.trap.needs_water": "Traps only work when placed in water",
-  "message.fishersbox.trap.needs_water_or_lava": "This trap only works in water or next to lava"
+  "message.fishersbox.trap.needs_water_or_lava": "This trap only works in water or next to lava",
+
+  "jei.fishersbox.trap_catch": "Traps",
+  "jei.fishersbox.chance": "Chance: %s",
+
+  "jade.fishersbox.progress": "%s%%",
+  "jade.fishersbox.no_bait": "No usable bait",
+  "config.jade.plugin_fishersbox.trap": "Trap Info"
 }
